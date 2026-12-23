@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+runs*/
+*.pt
+*.npz
+*.csv
+logs/
+51subjs/
+outputs/
+# Base de la planta (no se redistribuye)
+exoeskeleton_2dof/__init__.py
+exoeskeleton_2dof/controllers.py
+exoeskeleton_2dof/dynamics.py
+exoeskeleton_2dof/fractional.py
+exoeskeleton_2dof/fuzzy.py
+exoeskeleton_2dof/metrics.py
+exoeskeleton_2dof/optimizers.py
+exoeskeleton_2dof/pybullet_plant.py
+exoeskeleton_2dof/simulators.py
+exoeskeleton_2dof/trajectory.py

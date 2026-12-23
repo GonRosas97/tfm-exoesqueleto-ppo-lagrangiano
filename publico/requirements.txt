@@ -1,0 +1,9 @@
+omnisafe==0.5.0
+safety-gymnasium==0.4.1
+gymnasium==0.28.1
+torch==2.15.0
+numpy==1.23.5
+scipy==1.15.3
+pandas==2.0.3
+matplotlib==3.10.9
+python-docx  # opcional: tablas_evaluacion.py
