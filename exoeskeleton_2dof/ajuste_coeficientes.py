@@ -5,10 +5,6 @@ Objetivo: obtener los coeficientes de la serie de Fourier de la referencia de ma
 Datos: dataset público de Fukuchi et al. (2018), https://peerj.com/articles/4640/
 Se usa la marcha en banda a velocidad
 cómoda ("*walkT05ang.txt"), pierna izquierda, plano sagital (columnas Z), media de los sujetos.
-
-Uso (desde exoeskeleton_2dof/):
-    python ajuste_coeficientes.py
-Escribe coeficientes_fourier.json junto a referencia.py. Importarlo NO ejecuta nada.
 """
 import json
 from pathlib import Path
