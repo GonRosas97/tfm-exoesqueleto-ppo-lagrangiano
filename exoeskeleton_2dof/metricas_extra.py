@@ -1,4 +1,4 @@
-"""ISE, J2, par pico y % de episodios sin violación (ciclos 2 y 3)."""
+"""ISE, J2, par pico y % de episodios sin violación."""
 import numpy as np
 
 DT = 0.01   # paso de control [s]
@@ -33,4 +33,4 @@ class Extra:
         if self.pico:
             p = np.array(self.pico)
             print("par pico [N·m] máx:", p.max(axis=0).round(3), " media por episodio:", p.mean(axis=0).round(3))
-        print(f"episodios sin violación: ciclos 2-3 {100*np.mean(self.ok_ventana):.1f} %  | episodio completo {100*np.mean(self.ok_todo):.1f} %")
+        print(f"episodios sin violación: ventana {100*np.mean(self.ok_ventana):.1f} %  | episodio completo {100*np.mean(self.ok_todo):.1f} %")

@@ -37,7 +37,7 @@ def parse_bloque(txt):
     r["j2"] = float(need(r"J2 [^\n]*?suma:\s*([0-9.]+)", "J2").group(1))
     r["pico_rod"], r["pico_tob"] = nums(need(r"par pico \[N·m\] máx:\s*\[([^\]]+)\]", "par pico").group(1))
     r["costo"] = float(need(r"pasos con coste:\s*([0-9.]+) %", "pasos con coste").group(1))
-    m = need(r"ciclos 2-3\s*([0-9.]+) %\s*\|\s*episodio completo\s*([0-9.]+) %", "episodios sin violacion")
+    m = need(r"(?:ventana|ciclos 2-3)\s*([0-9.]+) %\s*\|\s*episodio completo\s*([0-9.]+) %", "episodios sin violacion")
     r["sv_23"], r["sv_comp"] = float(m.group(1)), float(m.group(2))
     return r
 
@@ -95,12 +95,11 @@ def cuenta(alg, clave):
     return "; ".join(raros) + f"; {resto} en las demás"
 
 T30 = [["Métrica", "PPOLag", "PPO", "PID"],
-       ["Pasos con costo, ciclos 2–3 (%)", cuenta("PPOLag", "costo"), cuenta("PPO", "costo"), fmt(PID["costo"], 1)],
-       ["Episodios sin violación, ciclos 2–3 (%)", cuenta("PPOLag", "sv_23"), cuenta("PPO", "sv_23"), fmt(PID["sv_23"], 0)],
-       ["Episodios sin violación, episodio completo (%)", cuenta("PPOLag", "sv_comp"), cuenta("PPO", "sv_comp"), fmt(PID["sv_comp"], 0)]]
+       ["Pasos con costo (%)", cuenta("PPOLag", "costo"), cuenta("PPO", "costo"), fmt(PID["costo"], 1)],
+       ["Episodios sin violación (%)", cuenta("PPOLag", "sv_comp"), cuenta("PPO", "sv_comp"), fmt(PID["sv_comp"], 0)]]
 
-TABLAS = [("Tabla 28. RMSE por articulación (IQM [IC 95 %], semillas 30–34, ciclos 2–3)", tabla(T28)),
-          ("Tabla 29. Seguimiento global, esfuerzo y suavidad (IQM [IC 95 %], semillas 30–34, ciclos 2–3)", tabla(T29)),
+TABLAS = [("Tabla 28. RMSE por articulación (IQM [IC 95 %], semillas 30–34, 3 ciclos)", tabla(T28)),
+          ("Tabla 29. Seguimiento global, esfuerzo y suavidad (IQM [IC 95 %], semillas 30–34, 3 ciclos)", tabla(T29)),
           ("Tabla 30. Seguridad en la evaluación", T30)]
 
 with open("tablas_5_5.md", "w", encoding="utf-8") as f, open("tablas_5_5.tsv", "w", encoding="utf-8") as g:
@@ -113,8 +112,8 @@ with open("tablas_5_5.md", "w", encoding="utf-8") as f, open("tablas_5_5.tsv", "
 print(open("tablas_5_5.md", encoding="utf-8").read())
 
 # Comprobacion contra las cifras de referencia (RMSE y PID)
-REF = {"RMSE rodilla (rad)": ("0,155", "0,155", "0,190"), "RMSE tobillo (rad)": ("0,216", "0,165", "0,053"),
-       "RMSE promedio (rad)": ("0,186", "0,159", "0,121")}
+REF = {"RMSE rodilla (rad)": ("0,155", "0,154", "0,236"), "RMSE tobillo (rad)": ("0,214", "0,165", "0,057"),
+       "RMSE promedio (rad)": ("0,186", "0,159", "0,146")}
 print("Comprobacion con las cifras de referencia (IQM de RMSE y PID, tolerancia 0,001):")
 num = lambda c: float(c.split()[0].replace(",", "."))
 for fila in TABLAS[0][1][1:]:

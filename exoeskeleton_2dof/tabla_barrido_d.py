@@ -23,7 +23,7 @@ for b in blocks:
     rod, tob = pair(r'RMSE \[rad\] rodilla, tobillo:', b)
     dr, dt = pair(r'\|dtau\| p95 \[N·m\]:', b)
     pr, pt = pair(r'par pico \[N·m\] máx:', b)
-    m2 = re.search(r'ciclos 2-3 ' + N + r' %\s*\|\s*episodio completo ' + N + ' %', b)
+    m2 = re.search(r'(?:ventana|ciclos 2-3) ' + N + r' %\s*\|\s*episodio completo ' + N + ' %', b)
     rows.append(dict(d=d, s=s, rod=rod, tob=tob, prom=(rod + tob) / 2, dr=dr, dt=dt,
         costo=one(r'pasos con coste: ', b), costo_ep=one(r'pasos con coste por episodio \(600\): ', b),
         sv23=float(m2.group(1)) if m2 else float('nan'), svc=float(m2.group(2)) if m2 else float('nan'),

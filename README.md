@@ -26,14 +26,14 @@ Los entrenamientos se ejecutaron en CPU.
 
 ## Archivos (`exoeskeleton_2dof/`)
 
-| Tema                      | Archivos                                                                                                                          |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Entorno, límites y costo  | `entorno_exoesqueleto.py`, `exoesqueleto_omnisafe.py`, `limites.py`, `violaciones.py`, `check_exoesqueleto_env.py`                |
-| Trayectoria de referencia | `fourier.py`, `referencia.py`, `ajuste_coeficientes.py`, `coeficientes_fourier.json`, `zancada.py`, `dinamica_inversa.py`         |
-| PID                       | `barrido_tc.py`, `cualquiera_sin_rangos_tobillo.py`, `pid_600.py`, `metricas_extra.py`                                            |
-| Entrenamiento             | `entrenar_noche.py`, `entrenar_pen.py`, `entrenar_d15.py`, `viabilidad_term.py`, `viabilidad_lag.py`, `ev_log.py`                 |
-| Evaluación y tablas       | `evaluar.py`, `tablas_evaluacion.py`, `tabla_barrido_d.py`, `entren_barrido_d.py`, `tabla_lambda.py`                              |
-| Figuras                   | `figura1_presupuesto.py`, `figura_barrido_w.py`, `fig_entrenamiento_final_v2.py`, `fig_rmse_articulacion.py`, `fig_frontera_d.py` |
+| Tema                      | Archivos                                                                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Entorno, límites y costo  | `entorno_exoesqueleto.py`, `exoesqueleto_omnisafe.py`, `limites.py`, `violaciones.py`, `check_exoesqueleto_env.py`                                |
+| Trayectoria de referencia | `fourier.py`, `referencia.py`, `ajuste_coeficientes.py`, `coeficientes_fourier.json`, `zancada.py`, `dinamica_inversa.py`                         |
+| PID                       | `barrido_tc.py`, `cualquiera_sin_rangos_tobillo.py`, `pid_600.py`, `metricas_extra.py`                                                            |
+| Entrenamiento             | `entrenar_noche.py`, `entrenar_pen.py`, `entrenar_d15.py`, `viabilidad_term.py`, `viabilidad_lag.py`, `ev_log.py`                                 |
+| Evaluación y tablas       | `evaluar.py`, `tablas_evaluacion.py`, `tabla_barrido_d.py`, `entren_barrido_d.py`, `tabla_lambda.py`, `extraer_rollouts.py`                       |
+| Figuras                   | `figura1_presupuesto.py`, `figura_barrido_w.py`, `fig_entrenamiento_final_v2.py`, `fig_rmse_articulacion.py`, `fig_frontera_d.py`, `fig_sigma.py` |
 
 ## Detalle de cada archivo
 
@@ -44,7 +44,7 @@ Los entrenamientos se ejecutaron en CPU.
 - entorno_exoesqueleto.py entorno personalizado del exoesqueleto en gymnasium.
 - check_exoesqueleto_env.py evalúa el ambiente personalizado para el exoesqueleto.
 - exoesqueleto_omnisafe.py toma el entorno del exoesqueleto y lo trata como un CMDP mediante la librería OmniSafe.
-- evaluar.py script utilizado para evaluar la política aprendida tras el entrenamiento, en este script se usan 30 episodios fijos para la evaluación.
+- evaluar.py script utilizado para evaluar la política aprendida tras el entrenamiento, en este script se usan 30 episodios fijos para la evaluación y se miden los 3 ciclos completos (600 pasos).
 - ajuste_coeficientes.py Archivo usado para la generación de los coeficientes utilizados en la señal de Fourier, genera el archivo coeficientes_fourier.json
 - barrido_tc.py archivo utilizado para la comparación entre el PID con la referencia base de Catota con la nueva señal de referencia con T_c = [1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0]
 - dinamica_inversa.py analiza la señal de marcha suave para obtener los valores máximos y mínimos del rango, par y variación de par articulares.
@@ -68,7 +68,9 @@ Los entrenamientos se ejecutaron en CPU.
 - figura_barrido_w.py grafica el costo y el retorno finales en función de w.
 - fig_entrenamiento_final_v2.py grafica el retorno, el costo y el multiplicador de Lagrange del entrenamiento final.
 - fig_rmse_articulacion.py grafica el RMSE por articulación de ambos algoritmos frente al PID.
-- fig_frontera_d.py grafica el RMSE por valor de d y la frontera entre RMSE y costo.
+- fig_frontera_d.py grafica el RMSE por valor de d y la frontera entre RMSE y costo, con el PID y los algoritmos finales como referencia.
+- extraer_rollouts.py analiza el seguimiento del tobillo (PID y políticas finales) y genera su tabla y figura.
+- fig_sigma.py grafica la desviación estándar de la exploración durante el entrenamiento.
 
 ## Uso básico
 

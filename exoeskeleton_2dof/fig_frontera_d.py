@@ -104,6 +104,18 @@ b.set_xlabel('Pasos con costo por episodio (de 600, evaluación)')
 b.set_ylabel('RMSE promedio (rad)')
 b.set_title('(b) Frontera rendimiento-seguridad', loc='left', fontsize=10.5, color=INK)
 
+# Referencias (3 ciclos): PID y media de las semillas finales 30-34
+REF = [('PID', 0.146, 175.3, '#666666', 'X'),
+       ('PPO-Lag final', 0.185, 0.32, '#1f77b4', 'D'),
+       ('PPO final', 0.170, 0.0, '#d62728', 'P')]
+for nom, rmse, costo, col, mk in REF:
+    a.axhline(rmse, color=col, lw=1.1, ls=':', zorder=1, label=nom)
+    b.scatter(costo, rmse, s=80, marker=mk, color=col, edgecolor='white', zorder=5,
+              clip_on=False, label=nom)
+a.legend(loc='upper right', fontsize=8, frameon=False)
+b.legend(loc='center right', fontsize=8, frameon=False)
+b.set_xlim(-6, 185); b.set_xticks([0, 15, 30, 60, 100, 140, 175])
+
 fig.savefig(fout, dpi=300, bbox_inches='tight', facecolor='white')
 
 for d in (15, 30, 60):

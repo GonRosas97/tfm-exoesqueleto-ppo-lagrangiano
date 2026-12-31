@@ -13,7 +13,7 @@ from metricas_extra import Extra
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 env = entorno_exoesqueleto_env()
 errores, dtaus, pasos, largos, topes, por = [], [], [], [], 0, {}
-CICLO = 200
+CICLO = 0 
 terminos, costo_total = [], 0.0
 ex = Extra()
 

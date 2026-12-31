@@ -2,7 +2,7 @@
 """
  RMSE por articulación de PPOLag y PPO (semillas 30-34) frente al PID.
 
-Cada punto es una semilla (promedio de 30 episodios, ciclos 2-3, politica determinista,
+Cada punto es una semilla (promedio de 30 episodios, 3 ciclos, politica determinista,
 epoch-150.pt); el rombo es el IQM y la barra su IC 95 % por bootstrap (10 000 replicas,
 remuestreo de semillas). La linea discontinua es el PID.
 
@@ -18,13 +18,13 @@ from scipy.stats import trim_mean
 # --- Datos de la evaluación final: RMSE en rad -----------------------------------------
 SEEDS = [30, 31, 32, 33, 34]
 RMSE = {
-    "PPOLag": {"rod": [0.166, 0.035, 0.169, 0.337, 0.132],
-               "tob": [0.243, 0.134, 0.220, 0.243, 0.185]},
-    "PPO":    {"rod": [0.093, 0.315, 0.083, 0.286, 0.084],
-               "tob": [0.153, 0.215, 0.135, 0.205, 0.134]},
+    "PPOLag": {"rod": [0.1653, 0.0340, 0.1689, 0.3363, 0.1311],
+               "tob": [0.2414, 0.1342, 0.2206, 0.2359, 0.1862]},
+    "PPO":    {"rod": [0.0929, 0.3141, 0.0826, 0.2862, 0.0838],
+               "tob": [0.1534, 0.2167, 0.1353, 0.2051, 0.1336]},
 }
-PID = {"rod": 0.190, "tob": 0.053}
-PID["prom"] = (PID["rod"] + PID["tob"]) / 2          # = 0,1215 -> 0,121 del PID
+PID = {"rod": 0.2358, "tob": 0.0570}
+PID["prom"] = (PID["rod"] + PID["tob"]) / 2     
 COL = {"PPOLag": "#1f77b4", "PPO": "#d62728"}        # mismos colores que la Figura 9
 NOMBRE = {"PPOLag": "PPO-Lagrangiano", "PPO": "PPO con penalización fija"}
 N_BOOT, SEMILLA_BOOT = 10_000, 0
@@ -79,7 +79,7 @@ fig.savefig("fig_rmse_articulacion.png", dpi=200)
 
 print("Guardada fig_rmse_articulacion.png")
 
-# --- Tabla de apoyo (IQM [IC 95 %]) ----------------------------------------------------
+# Tabla de apoyo (IQM [IC 95 %])
 with open("tabla_rmse.txt", "w", encoding="utf-8") as f:
     f.write("Metrica\tPPOLag\tPPO\tPID\n")
 

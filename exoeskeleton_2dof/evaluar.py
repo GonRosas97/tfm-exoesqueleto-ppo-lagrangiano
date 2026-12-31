@@ -47,9 +47,9 @@ def registrar_tope(q, ep, n_step):      # q = [q1, q2]
     tocados = [k for k, v in casos.items() if v]
     resumen[ep] = {"topes": tocados, "q": q.tolist(), "pasos": n_step}
 
-CICLO = 200                 # pasos del primer ciclo, se descartan
+CICLO = 0         
 terminos = []
-costo_total = 0.0           # los 600 pasos, para comparar con d
+costo_total = 0.0     
 
 ex = Extra()
 for ep in range(30):
@@ -96,7 +96,7 @@ if N > 0 and len(dtaus) > 0:
     print(f'pasos con coste: {100*costos/N:.1f} %')
     print('por límite (%):', {k: round(100*v/N, 1) for k, v in por_limite.items()})
 else:
-    print(f"Sin pasos en los ciclos 2 y 3 (los episodios terminan antes del paso',{CICLO}, '): no se calculan RMSE, Δτ ni coste en esos ciclos")
+    print("Sin pasos evaluados: no se calculan RMSE, Δτ ni coste")
 
 counters = {}
 for ep,val in resumen.items():
